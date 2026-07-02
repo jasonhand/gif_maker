@@ -1,12 +1,12 @@
 # VidsToGif
 
-A Python utility for batch converting MP4 video files to high-quality, **non-looping** GIF files using FFmpeg.
+A Python utility for batch converting MP4 video files to high-quality GIF files using FFmpeg.
 
 ## Features
 
 - Batch processes entire directories of MP4 files
 - Creates high-quality GIFs using optimized color palettes
-- Non-looping GIFs (plays once only)
+- Configurable looping: play once, loop a set number of times, or loop infinitely
 - Multiple quality presets for different file size needs
 - Automatic output organization in `gif/` subdirectory
 - Clean temporary file handling
@@ -62,14 +62,16 @@ VidsToGif/
 │   └── video3.mp4
 └── gif/                      # Output GIFs appear here (auto-created)
     ├── video1_no_loop.gif
-    ├── video2_no_loop.gif
-    └── video3_no_loop.gif
+    ├── video2_infinite_loop.gif
+    └── video3_5x_loop.gif
 ```
 
 The script will:
 1. Check for MP4 files in the `mp4` directory
-2. Prompt you to choose a quality preset
+2. Prompt you to choose a quality preset and a loop setting
 3. Convert all MP4s to GIFs and save them in the `gif` directory
+
+The output filename suffix reflects the loop setting chosen: `_no_loop`, `_infinite_loop`, or `_Nx_loop` (e.g. `_5x_loop`).
 
 ## Quality Presets
 
@@ -82,7 +84,7 @@ The script will:
 
 ## Output
 
-- Input: `mp4/video.mp4` → Output: `gif/video_no_loop.gif`
+- Input: `mp4/video.mp4` → Output: `gif/video_no_loop.gif` (or `_infinite_loop.gif` / `_Nx_loop.gif`, depending on the loop setting chosen)
 - All GIFs are automatically saved to a `gif/` directory (created automatically)
 - Original MP4 files remain unchanged in the `mp4/` directory
 
@@ -102,7 +104,7 @@ The conversion uses FFmpeg's two-pass process for optimal quality:
 Key FFmpeg parameters:
 - `palettegen=stats_mode=full` for comprehensive palette analysis
 - `paletteuse=dither=sierra2_4a` for superior dithering
-- `-loop -1` creates non-looping GIFs
+- `-loop` controls playback: `-1` plays once, `0` loops infinitely, and any other value `N` plays the GIF `N+1` times total
 
 ## Troubleshooting
 

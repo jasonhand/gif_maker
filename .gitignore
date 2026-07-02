@@ -1,0 +1,14 @@
+.DS_Store
+**/.DS_Store
+
+# Generated output
+gif/
+
+# Sample source videos
+mp4/*.mp4
+mp4/*.mov
+
+# Temporary FFmpeg palette files (should be cleaned up automatically, but just in case)
+palette*.png
+
+__pycache__/
